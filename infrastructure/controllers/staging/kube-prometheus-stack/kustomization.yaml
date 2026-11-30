@@ -3,6 +3,6 @@ kind: Kustomization
 namespace: monitoring
 resources:
   - ../../base/kube-prometheus-stack
-#  - cloudflared.yaml
-#  - grafana-tunnel-credentials.yaml
+  - cloudflared.yaml
+  - gfkbnts-secret.yaml
 #  - ingress.yaml
