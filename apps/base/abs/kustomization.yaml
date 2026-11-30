@@ -4,5 +4,5 @@ resources:
   - deployment.yaml
   - namespace.yaml
   - service.yaml
-  - configmap.yaml
+  - abs-configmap.yaml
   - storage.yaml
