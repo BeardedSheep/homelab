@@ -3,7 +3,7 @@ kind: Kustomization
 namespace: abs
 resources:
   - ../../base/abs/
-  - cloudflared.yaml
+#  - cloudflared.yaml
   - abs-tunnel-credentials.yaml
 #  - linkding-container-env-secret.yaml
-  - ingress.yaml
+#  - ingress.yaml

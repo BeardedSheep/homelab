@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: bs
+  name: abs
 spec:
   ports:
     - port: 3005

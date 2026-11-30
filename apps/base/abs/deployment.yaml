@@ -13,34 +13,36 @@ spec:
         app: abs
     spec:
       securityContext:
+        fsGroup: 1000 # node user file system ID
         runAsUser: 1000 # node user ID
         runAsGroup: 1000 # node group ID
-        fsGroup: 1000 # node group ID
 
       containers:
         - name: abs
           image: ghcr.io/advplyr/audiobookshelf:2.38.0
           ports:
             - containerPort: 3005
+              protocol: TCP
 
           envFrom:
             - configMapRef:
                 name: abs-configmap
 #            - secretRef:
 #                name: linkding-container-env
+      restartPolicy: Always
 
 #          securityContext:
 #            allowPrivilegeEscalation: false
 
           volumeMounts:
-            - name: abs-config
-              mountPath: /config
-            - name: abs-metadata
-              mountPath: /metadata
-            - name: abs-audiobooks
-              mountPath: /audiobooks
-            - name: abs-podcasts
-              mountPath: /podcasts
+            - mountPath: /config
+              name: abs-config
+            - mountPath: /metadata
+              name: abs-metadata
+            - mountPath: /audiobooks
+              name: abs-audiobooks
+            - mountPath: /podcasts
+              name: abs-podcasts
 
       volumes:
         - name: abs-config
