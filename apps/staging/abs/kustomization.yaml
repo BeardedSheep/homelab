@@ -4,6 +4,4 @@ namespace: abs
 resources:
   - ../../base/abs/
   - cloudflared.yaml
-  - abs-tunnel-credentials.yaml
-#  - linkding-container-env-secret.yaml
-#  - ingress.yaml
+  - abskbnts-secret.yaml
