@@ -56,7 +56,5 @@ spec:
               name: logs
       volumes:
         - name: homepage-config
-          configMap:
-            name: homepage
-        - name: logs
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: homepage-config-pvc
