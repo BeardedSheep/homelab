@@ -22,7 +22,7 @@ spec:
       enableServiceLinks: false   # stops k8s injecting a HOMEPAGE_PORT-style env var that clashes with Homepage
       containers:
         - name: homepage
-          image: ghcr.io/gethomepage/homepage:v.2.8.0
+          image: ghcr.io/gethomepage/homepage:v2.8.0
           imagePullPolicy: Always
           ports:
             - name: http
