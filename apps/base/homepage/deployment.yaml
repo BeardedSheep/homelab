@@ -2,60 +2,57 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: homepage
+  namespace: homepage
+  labels:
+    app: homepage
 spec:
   replicas: 1
+  strategy:
+    type: Recreate          # config PVC is ReadWriteOnce, so avoid two pods overlapping on rollout
   selector:
     matchLabels:
       app: homepage
-
   template:
     metadata:
       labels:
         app: homepage
-
     spec:
-      securityContext:
-        fsGroup: 1000
-        runAsUser: 1000
-        runAsGroup: 1000
-
+      serviceAccountName: homepage
+      automountServiceAccountToken: true
+      enableServiceLinks: false   # stops k8s injecting a HOMEPAGE_PORT-style env var that clashes with Homepage
       containers:
         - name: homepage
-          image: ghcr.io/gethomepage/homepage:v2.8.0
-
+          image: ghcr.io/gethomepage/homepage:v.2.8.0
+          imagePullPolicy: Always
           ports:
-            - containerPort: 5000
+            - name: http
+              containerPort: 5000
               protocol: TCP
-
+          env:
+            - name: HOMEPAGE_ALLOWED_HOSTS
+              # Comma-separated list of hostnames (with port if not 80/443) you will browse to.
+              value: "homepage.beardedsheep.uk"
           volumeMounts:
-            - mountPath: /app/config/custom.js
-              name: homepage-config
-              subPath: custom.js
-            - mountPath: /app/config/custom.css
-              name: homepage-config
-              subPath: custom.css
-            - mountPath: /app/config/bookmarks.yaml
-              name: homepage-config
-              subPath: bookmarks.yaml
-            - mountPath: /app/config/docker.yaml
-              name: homepage-config
-              subPath: docker.yaml
-            - mountPath: /app/config/kubernetes.yaml
-              name: homepage-config
-              subPath: kubernetes.yaml
-            - mountPath: /app/config/services.yaml
-              name: homepage-config
-              subPath: services.yaml
-            - mountPath: /app/config/settings.yaml
-              name: homepage-config
-              subPath: settings.yaml
-            - mountPath: /app/config/widgets.yaml
-              name: homepage-config
-              subPath: widgets.yaml
-            - mountPath: /app/config/logs
-              name: homepage-config
-              subPath: logs
-
+            - name: homepage-config
+              mountPath: /app/config
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
       volumes:
         - name: homepage-config
           persistentVolumeClaim:
