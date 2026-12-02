@@ -8,7 +8,7 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate          # config PVC is ReadWriteOnce, so avoid two pods overlapping on rollout
+#    type: Recreate          # config PVC is ReadWriteOnce, so avoid two pods overlapping on rollout
   selector:
     matchLabels:
       app: homepage
