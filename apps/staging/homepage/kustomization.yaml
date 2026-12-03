@@ -4,5 +4,4 @@ namespace: homepage
 resources:
   - ../../base/homepage/
   - ingress.yaml
-#  - cloudflared.yaml
-#  - abskbnts-secret.yaml
+#  - secret.yaml

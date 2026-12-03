@@ -4,13 +4,14 @@ metadata:
   name: homepage
   namespace: homepage
   labels:
-    app: homepage
+    app.kubernetes.io/name: homepage
+  annotations:
 spec:
-  type: ClusterIP           # change to NodePort/LoadBalancer, or front it with an Ingress
-  selector:
-    app: homepage
+  type: ClusterIP
   ports:
-    - name: http
-      port: 5000
+    - port: 5000
       targetPort: http
       protocol: TCP
+      name: http
+  selector:
+    app.kubernetes.io/name: homepage
