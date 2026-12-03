@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: homepage
-  namespace: homepage
+  namespace: default
   labels:
     app.kubernetes.io/name: homepage
 spec:
@@ -24,7 +24,7 @@ spec:
       enableServiceLinks: true
       containers:
         - name: homepage
-          image: "ghcr.io/gethomepage/homepage:v2.8.0"
+          image: "ghcr.io/gethomepage/homepage:latest"
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
@@ -42,17 +42,17 @@ spec:
                 fieldRef:
                   fieldPath: status.podIP
             - name: HOMEPAGE_ALLOWED_HOSTS
-              value: "$(MY_POD_IP):5000,gethomepage.dev" # See gethomepage.dev/installation/#homepage_allowed_hosts . Value before the comma is required for the k8s probe
+              value: "$(MY_POD_IP):3000,gethomepage.dev,localhost:5000,hompage.beardedsheep.uk" # See gethomepage.dev/installation/#homepage_allowed_hosts . Value before the comma is required for the k8s probe
           ports:
             - name: http
-              containerPort: 5000
+              containerPort: 3000
               protocol: TCP
-#          livenessProbe:
-#            httpGet:
-#              path: /api/healthcheck
-#              port: http
-#            initialDelaySeconds: 5
-#            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /api/healthcheck
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 15
           volumeMounts:
             - mountPath: /app/config/custom.js
               name: homepage-config
