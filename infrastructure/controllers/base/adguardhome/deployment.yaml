@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adguardhome
+  namespace: adguardhome
+  labels:
+    app: adguardhome
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate # stops two pods writing to the same data
+  selector:
+    matchLabels:
+      app: adguardhome
+  template:
+    metadata:
+      labels:
+        app: adguardhome
+    spec:
+      containers:
+        - name: adguardhome
+          image: adguard/adguardhome:latest # pin a version tag once working
+          ports:
+            - { name: dns-tcp, containerPort: 53, protocol: TCP }
+            - { name: dns-udp, containerPort: 53, protocol: UDP }
+            - { name: http, containerPort: 80, protocol: TCP }
+            - { name: https-tcp, containerPort: 443, protocol: TCP }
+            - { name: https-udp, containerPort: 443, protocol: UDP }
+            - { name: setup, containerPort: 3000, protocol: TCP }
+            - { name: dot, containerPort: 853, protocol: TCP }
+            - { name: doq, containerPort: 853, protocol: UDP }
+            - { name: dnscrypt-tcp, containerPort: 5443, protocol: TCP }
+            - { name: dnscrypt-udp, containerPort: 5443, protocol: UDP }
+          volumeMounts:
+            - name: work
+              mountPath: /opt/adguardhome/work
+            - name: conf
+              mountPath: /opt/adguardhome/conf
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: adguardhome-work
+        - name: conf
+          persistentVolumeClaim:
+            claimName: adguardhome-conf
