@@ -5,3 +5,4 @@ resources:
   - ../../base/abs/
   - cloudflared.yaml
   - abskbnts-secret.yaml
+  - ingress.yaml
