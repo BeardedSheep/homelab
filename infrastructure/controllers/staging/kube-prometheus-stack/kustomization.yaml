@@ -3,5 +3,5 @@ kind: Kustomization
 namespace: monitoring
 resources:
   - ../../base/kube-prometheus-stack
-#  - cloudflared.yaml
-#  - gfkbnts-secret.yaml
+  - cloudflared.yaml
+  - gfkbnts-secret.yaml
