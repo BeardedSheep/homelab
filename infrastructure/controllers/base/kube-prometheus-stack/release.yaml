@@ -28,7 +28,6 @@ spec:
           kind: PrometheusRule
   values:
     grafana:
-      adminPassword: password
       ingress:
         enabled: true
         ingressClassName: traefik
