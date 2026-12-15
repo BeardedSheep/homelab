@@ -3,6 +3,6 @@ kind: Kustomization
 namespace: abs
 resources:
   - ../../base/abs/
-  - cloudflared.yaml
-  - abskbnts-secret.yaml
-  - ingress.yaml
+#  - cloudflared.yaml
+#  - abskbnts-secret.yaml
+#  - ingress.yaml
