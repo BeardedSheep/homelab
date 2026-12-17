@@ -4,3 +4,5 @@ namespace: vaultwarden
 resources:
   - ../../base/vw/
   - ingress.yaml
+  - cloudflared.yaml
+  - vwkbnts-secret.yaml
