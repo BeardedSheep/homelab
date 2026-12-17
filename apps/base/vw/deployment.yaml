@@ -18,7 +18,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: vaultwarden
-          image: vaultwarden/server:1.37.x   # pin a specific version
+          image: vaultwarden/server:v1.37.x   # pin a specific version
           env:
 #            - name: DOMAIN
 #              value: "https://vw.beardedsheep.uk"
