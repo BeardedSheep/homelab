@@ -53,7 +53,7 @@ spec:
           # kubectl create secret generic tunnel-credentials \
           # --from-file=credentials.json=/Users/yourusername/.cloudflared/<tunnel ID>.json
           # ```
-          secretName: vwkbnts-tunnel-credentialshttps://dash.cloudflare.com/6bcd1e5be0c3316c1777b9dd63f91a74/beardedsheep.uk/dns/records
+          secretName: vwkbnts-tunnel-credentials
       # Create a config.yaml file from the ConfigMap below.
       - name: config
         configMap:
