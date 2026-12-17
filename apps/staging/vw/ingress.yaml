@@ -16,6 +16,6 @@ spec:
                   number: 80
             path: /
             pathType: Prefix
-# tls:
-#   - hosts: ["vw.beardedsheep.uk"]
-#     secretName: vaultwarden-tls
+ tls:
+   - hosts: ["vwkbnts.beardedsheep.uk"]
+     secretName: vaultwarden-tls

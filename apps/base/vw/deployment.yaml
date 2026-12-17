@@ -21,7 +21,7 @@ spec:
           image: vaultwarden/server:1.37.5   # pin a specific version
           env:
             - name: DOMAIN
-              value: "https://vw.beardedsheep.uk"
+              value: "https://vwkbnts.beardedsheep.uk"
           ports:
             - name: http
               containerPort: 80
