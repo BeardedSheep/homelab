@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: vw.beardedsheep.uk
+    - host: vaultwarden.beardedsheep.uk
       http:
         paths:
           - backend:
