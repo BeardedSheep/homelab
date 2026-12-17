@@ -22,6 +22,8 @@ spec:
           env:
             - name: DOMAIN
               value: "https://vwkbnts.beardedsheep.uk"
+            - name: SIGNUPS_ALLOWED
+              value: "false"
           ports:
             - name: http
               containerPort: 80
